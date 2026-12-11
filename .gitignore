@@ -16,3 +16,6 @@ __pycache__/
 .vscode/
 .idea/
 .claude/
+
+# outreach texts with your own wording / name
+outreach/templates.yaml
