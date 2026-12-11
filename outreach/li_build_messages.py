@@ -37,6 +37,7 @@ def render(t, first, company, lang, middle=""):
 
 
 def init_plan(out):
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
     rows = [r for r in read_tracker() if r["Status"] == "Accepted"]
     with open(out, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=PLAN_FIELDS); w.writeheader()

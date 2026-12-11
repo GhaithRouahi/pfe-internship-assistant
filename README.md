@@ -29,7 +29,8 @@ Full guide (every command, the data files, the safety rules and what we learned)
    - `outreach/templates.example.yaml` → `outreach/templates.yaml` (your LinkedIn message texts), only if you use the outreach tools
 3. Double-click `start_chrome.bat`. It opens a separate Chrome profile (`data/chrome_profile`) with the DevTools port 9222.
    Log in once to LinkedIn, Gmail and the job sites in that window; the sessions are kept.
-4. Check `config.yaml`: keywords, countries, filters (visa / language blockers), pacing, and the `outreach:` section.
+4. Check `config.yaml`: keywords, countries, filters (visa / language blockers), pacing, `llm.model` (your model or Azure deployment name;
+   set `llm.enabled: false` to run without an API key) and the `outreach:` section.
 5. Run the offline tests: `python tests/run_all.py` (fictional data, no login needed). All must pass.
 
 ## Quick start

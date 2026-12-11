@@ -12,6 +12,7 @@ import collections
 import json
 import re
 import sys
+from pathlib import Path
 
 from common import S, read_tracker, slug
 
@@ -55,6 +56,7 @@ def main():
     tracked = {slug(r["URL"]) for r in read_tracker()}
     lines = [l for l in open(a[0], encoding="utf-8") if l.strip()]
     q = build(lines, tracked, S["max_per_company"], prio)
+    Path(a[1]).parent.mkdir(parents=True, exist_ok=True)
     with open(a[1], "w", encoding="utf-8") as fh:
         fh.write("\n".join(q) + ("\n" if q else ""))
     print(f"queue: {len(q)} people -> {a[1]}")

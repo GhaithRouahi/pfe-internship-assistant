@@ -13,6 +13,7 @@ Each line: {"name","headline","loc","url","q","geo","connect_btn"}. Stops if Lin
 import json
 import re
 import sys
+from pathlib import Path
 import urllib.parse
 
 from common import connect
@@ -44,6 +45,7 @@ def main():
     out, kw, geo, pages = a[0], a[1], a[2], int(a[3])
     school = a[a.index("--school") + 1] if "--school" in a else None
     total = 0
+    Path(out).parent.mkdir(parents=True, exist_ok=True)       # fresh clone: data/outreach/ does not exist yet
     with sync_playwright() as p:
         g = connect(p).new_page()
         try:
