@@ -45,7 +45,7 @@ requirement_blockers:
   - '(deutsch|german)(kenntnisse)?\s*(auf\s*)?(c1|c2|muttersprach|verhandlungssicher|flie(ss|ß)end)'
   - '(fluent|native|proficient|business[- ]level)\s+(in\s+)?(german|dutch|swedish|danish|norwegian|finnish|polish|italian|spanish|portuguese)'
   - '(german|dutch|swedish|danish|norwegian|finnish|polish|italian|spanish|portuguese)\s+(is\s+)?(required|mandatory|a must)'
-  - '(vloeiend|uitstekend)\s+nederlands|nederlands\s+(is\s+)?vereist'
+  - '(vloeiend|uitstekend)\s+nederlands|nederlands\s+(is\s+)?vereist|beheersing van de nederlandse taal'
   - '(profound|very good|excellent|strong|fluent|good)\s+(written and spoken\s+|communication\s+|language\s+)?(skills|knowledge|command)\s+(of|in)\s+(both\s+)?(german|dutch)'
   - 'traineeprogramm|graduate (trainee )?programme? for graduates|abgeschlossenes? (studium|hochschulstudium)'
 
@@ -73,3 +73,14 @@ llm:
   enabled: true
   model: gpt-5.4-mini          # Azure deployment name
 
+
+# Label stored with every application (column cv_used) so you can compare CV versions. Bump it when you change your CVs.
+cv_version: v8-2026-12-04
+
+# --- Outreach tools (outreach/*.py): LinkedIn invites + CV messages, Gmail sends, PFE books ---
+outreach:
+  cdp: http://127.0.0.1:9222                       # the bot Chrome started by start_chrome.bat
+  tracker: data/outreach/linkedin_tracker.csv      # every invite and its status (git-ignored, under data/)
+  invite_gap_sec: [80, 140]                        # random wait between two invites
+  message_gap_sec: [75, 140]                       # random wait between two messages
+  max_invites_per_company: 2

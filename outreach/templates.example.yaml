@@ -1,0 +1,21 @@
+# TEMPLATE with FICTIONAL values. Copy to outreach/templates.yaml (git-ignored) and write your own texts.
+# Used by li_build_messages.py to build the message sent (with your CV) to people who accepted your invite.
+# Placeholders: {first} = their first name, {company} = their company, {middle} = the personalised line from the plan CSV.
+# Keep messages short (about 500-600 characters), ONE concrete topic, no links if your links are not polished.
+
+cv:
+  fr: "resumes/CV_Your_Name_FR.pdf"
+  en: "resumes/CV_Your_Name_EN.pdf"
+
+intro:
+  fr: "Bonjour {first}, merci d'avoir accepté ! Je suis ingénieur Platform/DevOps (certifié CKA) et je termine mon cycle ingénieur. Je cherche un stage de fin d'études de 6 mois à partir de février (remote possible)."
+  en: "Hi {first}, thanks for connecting! I'm a Platform/DevOps engineer (CKA certified) finishing my engineering degree, looking for a 6-month end-of-studies internship from February (remote possible)."
+
+# Used when the plan CSV leaves `middle` empty.
+default_middle:
+  fr: "Un sujet qui me motive pour une équipe comme {company} : automatiser et versionner l'infra (IaC/GitOps, CI/CD), avec la sécurité et l'observabilité intégrées dès le départ. {company} serait-elle ouverte à un stagiaire côté plateforme, ou y a-t-il quelqu'un de mieux placé à qui écrire ?"
+  en: "A topic I'd love to work on for a team like {company}: automated, versioned infrastructure (IaC/GitOps, CI/CD) with security and observability built in from day one. Would {company} be open to an intern on the platform side, or is there someone better I should ask?"
+
+outro:
+  fr: "CV en pièce jointe. Merci, Jane"
+  en: "CV attached. Thanks, Jane"
