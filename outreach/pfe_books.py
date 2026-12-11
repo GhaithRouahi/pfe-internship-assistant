@@ -10,7 +10,7 @@ What it does (no browser, no login):
  4. writes <out>/books.json (the table) and <out>/hits.txt (per book: contact + the best-matching pages with their titles).
 Then READ the shortlisted pages yourself: each book says how to apply (email + subject code, a form, or a portal)
 and many have a deadline (often end of November / early December).
-Requires: pip install pymupdf
+Requires: pymupdf (in requirements.txt)
 """
 import html
 import json
