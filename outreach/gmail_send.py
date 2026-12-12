@@ -6,7 +6,7 @@ Usage:
 <email.txt> format (header lines, one blank line, then the body):
   TO: hr@example.com
   SUBJECT: Candidature PFE - REF-01 - Jane Doe
-  ATTACH: resumes/CV_Your_Name_FR.pdf
+  ATTACH: resumes/CV_Your_Name_FR.pdf   (several files: comma-separated)
 
   Bonjour, ...
 
@@ -39,9 +39,10 @@ def main():
     h, body = parse(a[0])
     acct = a[a.index("--account") + 1] if "--account" in a else "0"
     send = "--send" in a
-    att = (ROOT / h["ATTACH"]).resolve()
-    if not att.exists():
-        sys.exit(f"attachment not found: {att}")
+    atts = [(ROOT / x.strip()).resolve() for x in h["ATTACH"].split(",") if x.strip()]   # several files: comma-separated
+    for att in atts:
+        if not att.exists():
+            sys.exit(f"attachment not found: {att}")
     base = f"https://mail.google.com/mail/u/{acct}/"
     with sync_playwright() as p:
         ctx = connect(p)
@@ -50,10 +51,11 @@ def main():
         g.goto(base + "?" + q, wait_until="domcontentloaded"); g.wait_for_timeout(10000)
         print("ACCOUNT TAB:", g.title())
         print("Subject:", g.locator("input[name=subjectbox]").input_value())
-        g.locator("input[type=file][name=Filedata]").first.set_input_files(str(att)); g.wait_for_timeout(8000)
-        if att.name not in g.inner_text("body"):
-            sys.exit("STOP: attachment not visible (nothing sent)")
-        print("Attachment OK:", att.name)
+        g.locator("input[type=file][name=Filedata]").first.set_input_files([str(a) for a in atts]); g.wait_for_timeout(8000)
+        for att in atts:
+            if att.name not in g.inner_text("body"):
+                sys.exit(f"STOP: attachment not visible: {att.name} (nothing sent)")
+            print("Attachment OK:", att.name)
         if not send:
             print("READY (not sent) - the draft is open in the bot Chrome"); return
         g.locator("div[role=button][data-tooltip^='Envoyer'], div[role=button][data-tooltip^='Send']").first.click()
