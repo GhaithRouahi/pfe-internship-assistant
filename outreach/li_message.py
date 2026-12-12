@@ -14,6 +14,7 @@ import os
 import re
 import sys
 
+import li_budget
 from common import FIRST_DEGREE, TOPCARD, connect, my_first_name
 from playwright.sync_api import sync_playwright
 
@@ -32,7 +33,8 @@ def main():
     with sync_playwright() as p:
         g = connect(p).new_page()
         try:
-            g.goto(url, wait_until="domcontentloaded"); g.wait_for_timeout(8000); g.evaluate("window.scrollTo(0,0)")
+            li_budget.take("message" if send else "profile")
+            g.goto(url, wait_until="domcontentloaded"); g.wait_for_timeout(8000); li_budget.check_page(g); g.evaluate("window.scrollTo(0,0)")
             top = g.locator(TOPCARD).first
             name = top.locator("h2").first.inner_text().strip()
             print("TOP CARD:", name)

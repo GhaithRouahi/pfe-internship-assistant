@@ -11,6 +11,7 @@ Prints the new acceptances and the status counts.
 """
 import collections
 
+import li_budget
 from common import FIRST_DEGREE, connect, read_tracker, slug, today, write_tracker
 from playwright.sync_api import sync_playwright
 
@@ -35,6 +36,9 @@ def scroll_all(g, rounds=60):
     return {slug(h) for h in g.evaluate(LINKS)}
 
 
+MAX_PROFILE_CHECKS = 5   # opening many profiles in a row triggers LinkedIn's scraping warning
+
+
 def main():
     rows = read_tracker()
     pending = [r for r in rows if r["Status"] == "Pending"]
@@ -42,16 +46,24 @@ def main():
     with sync_playwright() as p:
         g = connect(p).new_page()
         try:
+            li_budget.take("page")
             g.goto("https://www.linkedin.com/mynetwork/invite-connect/connections/", wait_until="domcontentloaded"); g.wait_for_timeout(8000)
+            li_budget.check_page(g)
             conns = scroll_all(g, 25)
             for r in pending:
                 if slug(r["URL"]) in conns:
                     new.append(r)
+            li_budget.take("page")
             g.goto("https://www.linkedin.com/mynetwork/invitation-manager/sent/", wait_until="domcontentloaded"); g.wait_for_timeout(8000)
+            li_budget.check_page(g)
             still = scroll_all(g)
             gone = [r for r in pending if r not in new and slug(r["URL"]) not in still] if still else []
-            for r in gone:
+            if len(gone) > MAX_PROFILE_CHECKS:
+                print(f"{len(gone)} invites left the sent list; opening only {MAX_PROFILE_CHECKS} profiles (budget), the rest stay Pending")
+            for r in gone[:MAX_PROFILE_CHECKS]:
+                li_budget.take("profile")
                 g.goto(r["URL"], wait_until="domcontentloaded"); g.wait_for_timeout(6000)
+                li_budget.check_page(g)
                 top = g.evaluate("()=>(document.querySelector('main section')||document.body).innerText.slice(0,600)")
                 if FIRST_DEGREE.search(top):
                     new.append(r)

@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 import urllib.parse
 
+import li_budget
 from common import connect
 from playwright.sync_api import sync_playwright
 
@@ -55,6 +56,7 @@ def main():
                     q["geoUrn"] = f'["{geo}"]'
                 if school:
                     q["schoolFilter"] = f'["{school}"]'
+                li_budget.take("page")
                 g.goto("https://www.linkedin.com/search/results/people/?" + urllib.parse.urlencode(q), wait_until="domcontentloaded")
                 g.wait_for_timeout(6000); g.mouse.wheel(0, 2500); g.wait_for_timeout(2000)
                 if re.search(r"limite de recherche|commercial use|utilisation commerciale", g.inner_text("body"), re.I):
